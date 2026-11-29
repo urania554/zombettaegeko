@@ -407,7 +407,7 @@ if NEGOZIO_ATTIVO: page('grazie.html', 'Ordine ricevuto – Zombetta e Geko', 'G
 else: page('grazie.html', 'Messaggio ricevuto – Zombetta e Geko', 'Grazie per il messaggio.', '''
 <section class="sez"><div class="wrap"><div class="avviso">
   <h1>Grazie! 🎉</h1>
-  <p>Abbiamo ricevuto il tuo messaggio: ti rispondiamo presto (controlla anche lo spam).</p>
+  <p>Benvenuti nel Club degli amici di Zombetta! Zombetta e Geko scriveranno all'email indicata per il compleanno (controllate anche lo spam).</p>
   <p>Zombetta e Geko stanno già preparando la valigia!</p>
   <a class="btn" href="index.html">Torna alla home</a>
 </div></div></section>
@@ -439,8 +439,8 @@ condizioni = f'''
 '''
 if NEGOZIO_ATTIVO: page('condizioni.html', 'Condizioni di vendita – Zombetta e Geko', 'Condizioni di vendita delle magliette di Zombetta e Geko.', condizioni)
 
-PRIV_ORD = ("""<p><b>Ordini:</b> nome, email, indirizzo e dettagli dell'ordine servono solo a gestire l'acquisto e la spedizione (base giuridica: esecuzione del contratto) e a rispettare gli obblighi fiscali (obbligo di legge). I pagamenti con carta sono gestiti da Stripe, che tratta i dati di pagamento come titolare autonomo.</p>""" if NEGOZIO_ATTIVO else '<p><b>Messaggi:</b> se ci scrivi via email, WhatsApp o Instagram, usiamo i dati che ci mandi (per esempio nome, email o cellulare) solo per risponderti (base giuridica: la tua richiesta). Li cancelliamo quando non servono più, o prima se ce lo chiedi.</p>')
-PRIV_DEST = ('<h2>A chi vengono comunicati</h2>\n<p>Netlify (ricezione dei moduli e hosting), Stripe (pagamenti con carta), InPost (spedizione: nome, cellulare ed email per la consegna al Locker). I dati non vengono venduti né usati per pubblicità.</p>\n<h2>Quanto vengono conservati</h2>\n<p>Per il tempo necessario a gestire l\'ordine e, per i dati richiesti dalla legge fiscale, per 10 anni.</p>' if NEGOZIO_ATTIVO else '<h2>A chi vengono comunicati</h2>\n<p>Il sito è ospitato da Netlify, che tratta i dati tecnici di navigazione. I dati non vengono venduti né usati per pubblicità.</p>')
+PRIV_ORD = ("""<p><b>Ordini:</b> nome, email, indirizzo e dettagli dell'ordine servono solo a gestire l'acquisto e la spedizione (base giuridica: esecuzione del contratto) e a rispettare gli obblighi fiscali (obbligo di legge). I pagamenti con carta sono gestiti da Stripe, che tratta i dati di pagamento come titolare autonomo.</p>""" if NEGOZIO_ATTIVO else '<p><b>Messaggi:</b> se ci scrivi via email, WhatsApp o Instagram, usiamo i dati che ci mandi (per esempio nome, email o cellulare) solo per risponderti (base giuridica: la tua richiesta). Li cancelliamo quando non servono più, o prima se ce lo chiedi.</p>\n<p><b>Tessera del Club:</b> la tessera viene creata direttamente nel tuo browser. Il nome e l\'età del bambino non vengono inviati né salvati da nessuna parte.</p>\n<p><b>Auguri di compleanno:</b> se un genitore si iscrive agli auguri, usiamo l\'email del genitore, il mese del compleanno e, se indicati, il nome e l\'età del bambino solo per mandare l\'email di auguri del Club, senza pubblicità (base giuridica: consenso del genitore; per i minori di 14 anni il consenso lo dà chi esercita la responsabilità genitoriale). Non chiediamo cognome, indirizzo, foto o scuola del bambino. I dati restano finché non ti cancelli: basta scrivere a ' + EMAIL + ' e li eliminiamo. Non li cediamo a nessuno.</p>')
+PRIV_DEST = ('<h2>A chi vengono comunicati</h2>\n<p>Netlify (ricezione dei moduli e hosting), Stripe (pagamenti con carta), InPost (spedizione: nome, cellulare ed email per la consegna al Locker). I dati non vengono venduti né usati per pubblicità.</p>\n<h2>Quanto vengono conservati</h2>\n<p>Per il tempo necessario a gestire l\'ordine e, per i dati richiesti dalla legge fiscale, per 10 anni.</p>' if NEGOZIO_ATTIVO else '<h2>A chi vengono comunicati</h2>\n<p>Il sito è ospitato da Netlify, che tratta i dati tecnici di navigazione e riceve per nostro conto il modulo degli auguri del Club. I dati non vengono venduti né usati per pubblicità.</p>')
 privacy = f'''
 <section class="sez legale"><div class="wrap" style="max-width:820px">
 <h1>Informativa privacy</h1>
@@ -478,10 +478,47 @@ if not NEGOZIO_ATTIVO:
         <label>Taglia<select name="taglia_{n}">{opts(taglie)}</select></label>
         <label>Quantità<input type="number" name="quantita_{n}" min="0" max="10" value="1"></label>
       </div>'''
+    eta_opts = ''.join(f'<option value="{n}"{" selected" if n == 6 else ""}>{n} anni</option>' for n in range(2, 13))
+    eta_form = ''.join(f'<option>{n} anni</option>' for n in range(1, 14))
+    mesi_opts = ''.join(f'<option>{m}</option>' for m in ['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'])
     club_html = f'''
 <section class="pagina-testa"><div class="wrap">
-  <h1>Il Club degli amici di Zombetta</h1>
-  <p>Le magliette e la sacca del Club, disegnate e stampate a mano una per una, in piccole quantità.</p>
+  <h1>Entra nel Club degli amici di Zombetta! 💚</h1>
+  <p>Crea gratis la tessera del Club per il tuo bambino: scrivi il suo nome, scegli l'età e scaricala subito.</p>
+</div></section>
+<section class="sez" style="padding-top:20px"><div class="wrap">
+  <div class="griglia g2" style="gap:36px;align-items:start">
+    <div>
+      <p>Far parte del Club significa entrare nel mondo di <b>Zombetta e Geko</b>, seguire le loro avventure e scoprire per primi le novità: nuovi episodi, disegni da colorare e giochi.</p>
+      <form class="modulo" id="tessera-form" onsubmit="return false" style="margin-top:18px">
+        <label>Nome del bambino o della bambina<input id="t-nome" maxlength="18" placeholder="Per esempio: Sofia" autocomplete="off"></label>
+        <label>Età<select id="t-eta">{eta_opts}</select></label>
+        <p style="margin:0"><button class="btn" id="t-crea" type="button">Crea la tessera</button></p>
+        <p style="margin:0;font-size:.9rem">🔒 La tessera si crea qui, sul tuo telefono o computer: il nome non viene inviato né salvato da nessuna parte.</p>
+      </form>
+    </div>
+    <div style="text-align:center">
+      <canvas id="tessera" width="1050" height="660" style="width:100%;max-width:520px;border-radius:22px;box-shadow:var(--ombra);border:var(--bordo);background:#fff"></canvas>
+      <p style="margin-top:16px"><a class="btn verde" id="t-scarica" href="#" download="tessera-club-zombetta.png">⬇️ Scarica la tessera</a></p>
+    </div>
+  </div>
+</div></section>
+<section class="sez lilla" id="novita"><div class="wrap" style="max-width:820px">
+  <div class="titolo-sez"><h2>Gli auguri di Zombetta</h2>
+    <p>Se vuoi, lasciaci l'email di mamma o papà e il mese del compleanno: quando arriva il grande giorno, Zombetta e Geko mandano i loro auguri. Niente pubblicità, solo gli auguri!</p></div>
+  <form class="modulo" name="club" method="POST" action="/grazie.html" data-netlify="true" netlify-honeypot="campo-esca">
+    <input type="hidden" name="form-name" value="club">
+    <p hidden><label>Non compilare: <input name="campo-esca"></label></p>
+    <label>Email del genitore<input type="email" name="email" required autocomplete="email"></label>
+    <div class="due">
+      <label>Nome del bambino (facoltativo)<input name="nome_bambino" maxlength="30"></label>
+      <label>Età del bambino (facoltativa)<select name="eta_bambino"><option value="">–</option>{eta_form}</select></label>
+    </div>
+    <label>Mese del compleanno<select name="mese_compleanno" required><option value="">–</option>{mesi_opts}</select></label>
+    <label style="display:flex;gap:10px;align-items:flex-start;font-weight:400"><input type="checkbox" name="consenso" value="sì" required style="width:auto;margin-top:5px"> <span>Sono il genitore (o chi ne fa le veci) e acconsento a ricevere l'email di auguri del Club. Ho letto la <a href="privacy.html">privacy</a>. Posso cancellarmi quando voglio.</span></label>
+    <p style="margin:0"><button class="btn rosa" type="submit">Iscrivimi agli auguri</button></p>
+  </form>
+  <p style="text-align:center;margin-top:18px">L'iscrizione è gratuita e non comporta nessun obbligo di acquisto.</p>
 </div></section>
 <section class="sez" style="padding-top:30px"><div class="wrap">
   <div class="titolo-sez"><span class="etichetta">Fatte a mano</span><h2>Le magliette del Club</h2>
@@ -519,7 +556,46 @@ if not NEGOZIO_ATTIVO:
   <p><a class="btn" href="mailto:{E}?subject=Il%20Club%20di%20Zombetta%20e%20Geko">✉️ Scrivici un'email</a> <a class="btn verde" href="{WA}" rel="noopener">💬 WhatsApp</a></p>
 </div></section>
 '''
-    page('negozio.html', 'Il Club – Zombetta e Geko', 'Le magliette e la sacca del Club degli amici di Zombetta, fatte a mano, e il libro con tutte le avventure.', club_html)
+    CLUB_JS = """<script>
+(function(){
+const cv = document.getElementById('tessera'), ctx = cv.getContext('2d');
+const nome = document.getElementById('t-nome'), eta = document.getElementById('t-eta'), dl = document.getElementById('t-scarica');
+const load = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = src; });
+const mesi = ['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+let imgs = null;
+function rr(x, y, w, h, r){ ctx.beginPath(); ctx.moveTo(x+r, y); ctx.arcTo(x+w, y, x+w, y+h, r); ctx.arcTo(x+w, y+h, x, y+h, r); ctx.arcTo(x, y+h, x, y, r); ctx.arcTo(x, y, x+w, y, r); ctx.closePath(); }
+function stella(x, y, r, c){ ctx.save(); ctx.fillStyle = c; ctx.beginPath(); for (let i = 0; i < 10; i++){ const a = Math.PI/5*i - Math.PI/2, rr2 = i%2 ? r*.45 : r; ctx.lineTo(x+Math.cos(a)*rr2, y+Math.sin(a)*rr2); } ctx.closePath(); ctx.fill(); ctx.restore(); }
+function fit(t, max, size, font){ let s = size; do { ctx.font = font.replace('S', s+'px'); s -= 2; } while (ctx.measureText(t).width > max && s > 30); }
+function disegna(){
+  if (!imgs) return;
+  const W = cv.width, H = cv.height, n = (nome.value.trim() || 'Il tuo nome');
+  ctx.clearRect(0, 0, W, H);
+  const g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#fff7e6'); g.addColorStop(1, '#efe4ff');
+  rr(0, 0, W, H, 40); ctx.fillStyle = g; ctx.fill();
+  ctx.lineWidth = 14; ctx.strokeStyle = '#5b2d8e'; rr(7, 7, W-14, H-14, 36); ctx.stroke();
+  [[470,70,16,'#ffcf33'],[990,110,14,'#5fb83a'],[1000,560,18,'#ff6fb5'],[60,600,14,'#ffcf33'],[600,610,12,'#5fb83a'],[930,330,10,'#ffcf33']].forEach(s => stella(...s));
+  ctx.drawImage(imgs[0], 40, 120, 400, 400);
+  ctx.fillStyle = '#5b2d8e'; ctx.font = '700 34px Fredoka, sans-serif'; ctx.textAlign = 'left';
+  ctx.fillText('TESSERA DEL CLUB', 480, 130);
+  ctx.fillStyle = '#3a1a5e'; fit(n, 520, 84, '700 S Fredoka, sans-serif'); ctx.fillText(n, 480, 240);
+  ctx.fillStyle = '#2e2440'; ctx.font = '700 34px Nunito, sans-serif';
+  ctx.fillText(eta.value + ' anni', 480, 305);
+  const d = new Date(); ctx.font = '400 28px Nunito, sans-serif';
+  ctx.fillText('Nel Club dal ' + d.getDate() + ' ' + mesi[d.getMonth()] + ' ' + d.getFullYear(), 480, 355);
+  ctx.fillStyle = '#5fb83a'; ctx.font = '700 30px Fredoka, sans-serif';
+  ctx.fillText('Pronti a partire con Zombetta e Geko!', 480, 420);
+  ctx.drawImage(imgs[1], 480, 465, 330, 330*277/700);
+  ctx.fillStyle = '#5b2d8e'; ctx.font = '700 26px Nunito, sans-serif'; ctx.textAlign = 'right';
+  ctx.fillText('zombettaegeko.it', 1000, 610);
+  dl.href = cv.toDataURL('image/png');
+  dl.download = 'tessera-club-' + n.toLowerCase().replace(/[^a-z0-9]+/gi, '-') + '.png';
+}
+Promise.all([load('img/club.webp'), load('img/logo.webp'), document.fonts.load('700 40px Fredoka'), document.fonts.load('700 30px Nunito')]).then(r => { imgs = r; disegna(); });
+nome.addEventListener('input', disegna); eta.addEventListener('change', disegna);
+document.getElementById('t-crea').addEventListener('click', disegna);
+})();
+</script>"""
+    page('negozio.html', 'Il Club – Zombetta e Geko', 'Entra gratis nel Club degli amici di Zombetta: crea la tessera del tuo bambino e scopri per primo le novità.', club_html, CLUB_JS)
 
 
 # ------------------------------------------------------------------ GIOCHI
