@@ -19,7 +19,7 @@ AMZ = ['https://www.amazon.it/dp/B0HQX4SNHK', 'https://www.amazon.it/dp/B0HQX1T3
        'https://www.amazon.it/dp/B0HRY223DW', 'https://www.amazon.it/dp/B0HRYVKGC1']
 
 MENU = [('index.html', 'Home'), ('libri.html', 'Libri'), ('video.html', 'Cartoni'),
-        ('canzone.html', 'Canzone'), ('giochi.html', 'Giochi'), ('negozio.html', 'Shop')]
+        ('canzone.html', 'Canzone'), ('giochi.html', 'Giochi'), ('negozio.html', 'Il Club')]
 
 def page(fname, title, desc, body, extra_js=''):
     nav = '\n'.join(f'<li><a href="{h}"{" aria-current=page" if h == fname else ""}>{t}</a></li>' for h, t in MENU)
@@ -404,10 +404,10 @@ grazie = f'''
 </div></div></section>
 '''
 if NEGOZIO_ATTIVO: page('grazie.html', 'Ordine ricevuto – Zombetta e Geko', 'Grazie per il tuo ordine.', grazie)
-else: page('grazie.html', 'Prenotazione ricevuta – Zombetta e Geko', 'Grazie per la prenotazione.', '''
+else: page('grazie.html', 'Messaggio ricevuto – Zombetta e Geko', 'Grazie per il messaggio.', '''
 <section class="sez"><div class="wrap"><div class="avviso">
   <h1>Grazie! 🎉</h1>
-  <p>Abbiamo ricevuto la tua prenotazione. Ti scriviamo presto all'email che hai indicato con il totale, come pagare e i tempi di consegna (controlla anche lo spam).</p>
+  <p>Abbiamo ricevuto il tuo messaggio: ti rispondiamo presto (controlla anche lo spam).</p>
   <p>Zombetta e Geko stanno già preparando la valigia!</p>
   <a class="btn" href="index.html">Torna alla home</a>
 </div></div></section>
@@ -439,8 +439,8 @@ condizioni = f'''
 '''
 if NEGOZIO_ATTIVO: page('condizioni.html', 'Condizioni di vendita – Zombetta e Geko', 'Condizioni di vendita delle magliette di Zombetta e Geko.', condizioni)
 
-PRIV_ORD = ("""<p><b>Ordini:</b> nome, email, indirizzo e dettagli dell'ordine servono solo a gestire l'acquisto e la spedizione (base giuridica: esecuzione del contratto) e a rispettare gli obblighi fiscali (obbligo di legge). I pagamenti con carta sono gestiti da Stripe, che tratta i dati di pagamento come titolare autonomo.</p>""" if NEGOZIO_ATTIVO else '<p><b>Ordini e prenotazioni:</b> se compili il modulo d\'ordine o ci scrivi via email o su Instagram, usiamo nome e cognome, email, cellulare, indirizzo, il Locker o Point InPost scelto e i dettagli dell\'ordine solo per risponderti, gestire l\'ordine e spedire (base giuridica: esecuzione del contratto e misure precontrattuali richieste da te). Li cancelliamo quando non servono più, o prima se ce lo chiedi.</p>')
-PRIV_DEST = ('<h2>A chi vengono comunicati</h2>\n<p>Netlify (ricezione dei moduli e hosting), Stripe (pagamenti con carta), InPost (spedizione: nome, cellulare ed email per la consegna al Locker). I dati non vengono venduti né usati per pubblicità.</p>\n<h2>Quanto vengono conservati</h2>\n<p>Per il tempo necessario a gestire l\'ordine e, per i dati richiesti dalla legge fiscale, per 10 anni.</p>' if NEGOZIO_ATTIVO else '<h2>A chi vengono comunicati</h2>\n<p>Il sito è ospitato da Netlify, che tratta i dati tecnici di navigazione e riceve per nostro conto i moduli di prenotazione. Per le spedizioni comunichiamo al corriere (InPost o Poste Italiane) nome, cellulare, email, indirizzo e il Locker o Point di consegna. I dati non vengono venduti né usati per pubblicità.</p>')
+PRIV_ORD = ("""<p><b>Ordini:</b> nome, email, indirizzo e dettagli dell'ordine servono solo a gestire l'acquisto e la spedizione (base giuridica: esecuzione del contratto) e a rispettare gli obblighi fiscali (obbligo di legge). I pagamenti con carta sono gestiti da Stripe, che tratta i dati di pagamento come titolare autonomo.</p>""" if NEGOZIO_ATTIVO else '<p><b>Messaggi:</b> se ci scrivi via email, WhatsApp o Instagram, usiamo i dati che ci mandi (per esempio nome, email o cellulare) solo per risponderti (base giuridica: la tua richiesta). Li cancelliamo quando non servono più, o prima se ce lo chiedi.</p>')
+PRIV_DEST = ('<h2>A chi vengono comunicati</h2>\n<p>Netlify (ricezione dei moduli e hosting), Stripe (pagamenti con carta), InPost (spedizione: nome, cellulare ed email per la consegna al Locker). I dati non vengono venduti né usati per pubblicità.</p>\n<h2>Quanto vengono conservati</h2>\n<p>Per il tempo necessario a gestire l\'ordine e, per i dati richiesti dalla legge fiscale, per 10 anni.</p>' if NEGOZIO_ATTIVO else '<h2>A chi vengono comunicati</h2>\n<p>Il sito è ospitato da Netlify, che tratta i dati tecnici di navigazione. I dati non vengono venduti né usati per pubblicità.</p>')
 privacy = f'''
 <section class="sez legale"><div class="wrap" style="max-width:820px">
 <h1>Informativa privacy</h1>
@@ -478,126 +478,48 @@ if not NEGOZIO_ATTIVO:
         <label>Taglia<select name="taglia_{n}">{opts(taglie)}</select></label>
         <label>Quantità<input type="number" name="quantita_{n}" min="0" max="10" value="1"></label>
       </div>'''
-    pren_html = f'''
+    club_html = f'''
 <section class="pagina-testa"><div class="wrap">
-  <h1>Shop</h1>
-  <p>Le magliette e la sacca del <b>Club degli amici di Zombetta</b>, stampate a mano una per una, e il libro con tutte le avventure.</p>
+  <h1>Il Club degli amici di Zombetta</h1>
+  <p>Le magliette e la sacca del Club, disegnate e stampate a mano una per una, in piccole quantità.</p>
 </div></section>
 <section class="sez" style="padding-top:30px"><div class="wrap">
-  <div class="titolo-sez"><span class="etichetta">Disponibile</span><h2>Le magliette del Club</h2>
-    <p>Davanti il bollino del <b>Club degli amici di Zombetta</b>; dietro a scelta <b>Zombetta e Geko</b> oppure <b>Il giro del mondo</b>. 100% cotone, taglie da 2 a 10 anni, in bianco, celeste, rosa e giallo.</p>
-    <p class="prezzo">{NEG["prezzo"]} € a maglietta</p></div>
+  <div class="titolo-sez"><span class="etichetta">Fatte a mano</span><h2>Le magliette del Club</h2>
+    <p>Davanti il bollino del <b>Club degli amici di Zombetta</b>; dietro <b>Zombetta e Geko</b> oppure <b>Il giro del mondo</b>, con le tappe del viaggio. 100% cotone, per bambini, in bianco, celeste, rosa e giallo.</p></div>
   <img src="img/maglie-rosa-celeste.webp" alt="Le magliette del Club in rosa e celeste: retro Il giro del mondo, retro Zombetta e Geko e il bollino del Club sul davanti" style="max-width:640px;width:100%;margin:0 auto;display:block;border-radius:18px">
   <div class="griglia g2" style="max-width:860px;margin:22px auto 0;gap:22px">
     <img src="img/maglie-giallo.webp" alt="Le magliette del Club in giallo" loading="lazy" style="width:100%;border-radius:18px">
     <img src="img/maglie-bianco.webp" alt="Le magliette del Club in bianco" loading="lazy" style="width:100%;border-radius:18px">
-  </div>
-  <p style="text-align:center;margin-top:24px"><a class="btn rosa" href="#ordina">Ordina</a></p>
-</div></section>
-<section class="sez" style="padding-top:10px"><div class="wrap">
-  <div class="griglia g2" style="align-items:center;gap:36px">
-    <img src="img/libro5.webp" alt="Copertina de L'avventura completa, volumi 1-4" loading="lazy" style="max-width:300px;width:100%;margin:0 auto;display:block;border-radius:14px;box-shadow:var(--ombra);transform:rotate(-2deg)">
-    <div>
-      <span class="etichetta">Disponibile</span>
-      <h2 style="margin:10px 0">Il libro: L'avventura completa</h2>
-      <p>Tutti e quattro i volumi di <b>Le avventure di Zombetta e Geko</b> in un unico libro illustrato a colori, 200 pagine e 28 capitoli. Ordinandolo qui lo ricevi insieme alle magliette e alla sacca, e su richiesta con la <b>dedica dell'autrice</b>.</p>
-      <p class="prezzo" style="margin:12px 0">{NEG["prezzo_libro"]} €</p>
-      <a class="btn rosa" href="#ordina">Ordina</a>
-    </div>
   </div>
 </div></section>
 <section class="sez" style="padding-top:10px"><div class="wrap">
   <div class="griglia g2" style="align-items:center;gap:36px">
     <img src="img/sacca-nera.webp" alt="La sacca nera del Club con la scritta Il giro del mondo di Zombetta e Geko e il bollino del Club" style="border-radius:18px;width:100%">
     <div>
-      <span class="etichetta">Disponibile</span>
+      <span class="etichetta">Fatta a mano</span>
       <h2 style="margin:10px 0">La sacca del Club</h2>
       <p>La sacca zainetto in <b>cotone riciclato nero</b>, con i cordini, per la scuola, la palestra o il viaggio. Davanti la scritta <b>"Il giro del mondo di Zombetta e Geko"</b> e il bollino del <b>Club degli amici di Zombetta</b>.</p>
-      <p class="prezzo" style="margin:12px 0">{NEG["prezzo_sacca"]} €</p>
-      <a class="btn rosa" href="#ordina">Ordina</a>
     </div>
   </div>
 </div></section>
-<section class="sez lilla" id="ordina"><div class="wrap" style="max-width:820px">
-  <div class="titolo-sez"><h2>Ordina</h2>
-    <p>Compila il modulo: ti scriviamo noi via email con il totale e come pagare. Il pacco parte appena arriva il pagamento.</p>
-    <p>Spedizione in Italia: <b>InPost</b> a un Locker o Point {NEG["spedizione"]} € oppure <b>a casa</b> con Poste Italiane {NEG["spedizione_casa"]} €. <b>Una sola spedizione fino a 3 articoli</b>. Ritiro a mano gratis.</p></div>
-  <form class="modulo" name="prenotazione" method="POST" action="/grazie.html" data-netlify="true" netlify-honeypot="campo-esca" id="form-pren">
-    <input type="hidden" name="form-name" value="prenotazione">
-    <p hidden><label>Non compilare: <input name="campo-esca"></label></p>
-    <textarea name="riepilogo" hidden></textarea>
-    <p style="margin:0;font-weight:700">Magliette ({NEG["prezzo"]} €)</p>
-    <div id="righe">
-      {riga_m(1)}
+<section class="sez" style="padding-top:10px"><div class="wrap">
+  <div class="griglia g2" style="align-items:center;gap:36px">
+    <img src="img/libro5.webp" alt="Copertina de L'avventura completa, volumi 1-4" loading="lazy" style="max-width:300px;width:100%;margin:0 auto;display:block;border-radius:14px;box-shadow:var(--ombra);transform:rotate(-2deg)">
+    <div>
+      <span class="etichetta">Su Amazon</span>
+      <h2 style="margin:10px 0">Il libro: L'avventura completa</h2>
+      <p>Tutti e quattro i volumi di <b>Le avventure di Zombetta e Geko</b> in un unico libro illustrato a colori, 200 pagine e 28 capitoli.</p>
+      <a class="btn rosa" href="https://www.amazon.it/dp/B0HSN2BTC6" rel="noopener">Su Amazon →</a>
     </div>
-    <button type="button" class="btn piccolo bianco" id="aggiungi">+ Aggiungi un'altra maglietta</button>
-    <div class="due">
-      <label>Sacche ({NEG["prezzo_sacca"]} €)<input type="number" name="sacche" min="0" max="10" value="0"></label>
-      <label>Libri – L'avventura completa ({NEG["prezzo_libro"]} €)<input type="number" name="libri" min="0" max="10" value="0"></label>
-    </div>
-    <label class="check"><input type="checkbox" name="dedica" value="sì"> <span>Vorrei la dedica dell'autrice sul libro (scrivi nelle note a chi)</span></label>
-    <div class="due">
-      <label>Consegna<select name="consegna"><option>InPost a un Locker o Point ({NEG["spedizione"]} €)</option><option>A casa con Poste Italiane ({NEG["spedizione_casa"]} €)</option><option>Ritiro a mano (gratis)</option></select></label>
-      <span></span>
-    </div>
-    <div class="due">
-      <label>Nome e cognome<input name="nome" required autocomplete="name"></label>
-      <label>Email<input type="email" name="email" required autocomplete="email"></label>
-    </div>
-    <label>Cellulare<input type="tel" name="cellulare" required autocomplete="tel" inputmode="tel" placeholder="Per gli avvisi del corriere"></label>
-    <fieldset id="dati-inpost" style="border:0;padding:0;margin:0;display:grid;gap:16px">
-      <label>Indirizzo (via e numero civico)<input name="indirizzo" autocomplete="street-address" data-inpost></label>
-      <div class="due">
-        <label>Città<input name="citta" autocomplete="address-level2" data-inpost></label>
-        <label>CAP e provincia<input name="cap" autocomplete="postal-code" placeholder="es. 24121 BG" data-inpost></label>
-      </div>
-      <div id="dati-locker" style="display:grid;gap:16px">
-      <label>Locker o Point InPost preferito (facoltativo)<input name="locker" placeholder="Codice o indirizzo, es. MIL123M o Via Roma 1"></label>
-      <p style="margin:-8px 0 0;font-size:.9em">Trovalo sulla <a href="https://inpost.it/en/find-location" target="_blank" rel="noopener">mappa InPost</a>. Se non lo sai, lo scegliamo noi vicino al tuo indirizzo.</p>
-      </div>
-    </fieldset>
-    <label>Note (facoltativo)<textarea name="note" rows="2"></textarea></label>
-    <p class="totale">Totale: <b id="totale">–</b></p>
-    <p id="avviso-vuoto" style="margin:-6px 0 0;color:#c0392b;display:none">Scegli almeno un articolo.</p>
-    <label class="check"><input type="checkbox" required> <span>Ho letto l'<a href="privacy.html">informativa privacy</a>.</span></label>
-    <button class="btn rosa" type="submit">Invia l'ordine</button>
-  </form>
-  <p style="text-align:center;margin-top:22px">Preferisci scriverci? <a href="mailto:{EMAIL}?subject={oggetto.replace(' ', '%20')}&body={corpo.replace(' ', '%20')}">{EMAIL}</a> · <a href="{WA}" rel="noopener">WhatsApp {WA_NUM}</a> · <a href="{IG}" rel="noopener">Instagram</a></p>
+  </div>
+</div></section>
+<section class="sez lilla"><div class="wrap" style="max-width:820px;text-align:center">
+  <div class="titolo-sez"><h2>Ti piacciono?</h2>
+    <p>Le magliette e le sacche del Club le prepariamo a mano, poche alla volta. Scrivici per sapere quando ce ne sono!</p></div>
+  <p><a class="btn" href="mailto:{E}?subject=Il%20Club%20di%20Zombetta%20e%20Geko">✉️ Scrivici un'email</a> <a class="btn verde" href="{WA}" rel="noopener">💬 WhatsApp</a></p>
 </div></section>
 '''
-
-    PREN_JS = """<script>
-{
-const PM = %s, PS = %s, PL = %s, SP = %s, SPC = %s;
-const form = document.getElementById('form-pren'), righe = document.getElementById('righe');
-let n = 1;
-document.getElementById('aggiungi').addEventListener('click', () => {
-  n++; const r = righe.querySelector('.riga').cloneNode(true); r.dataset.riga = n;
-  r.querySelectorAll('[name]').forEach(el => { el.name = el.name.replace(/_\\d+$/, '_' + n); if (el.type === 'number') el.value = 1; });
-  righe.appendChild(r); calcola();
-});
-function calcola() {
-  let qm = 0; const voci = [];
-  righe.querySelectorAll('.riga').forEach(r => { const q = Math.max(0, parseInt(r.querySelector('[name^=quantita]').value) || 0); if (q) { qm += q; voci.push('Maglietta · retro ' + r.querySelector('[name^=retro]').value + ' · colore ' + r.querySelector('[name^=colore]').value + ' · taglia ' + r.querySelector('[name^=taglia]').value + ' · quantità ' + q); } });
-  const qs = Math.max(0, parseInt(form.sacche.value) || 0); if (qs) voci.push('Sacca · quantità ' + qs);
-  const ql = Math.max(0, parseInt(form.libri.value) || 0); if (ql) voci.push("Libro L'avventura completa · quantità " + ql + (form.dedica.checked ? ' · con dedica' : ''));
-  const pezzi = qm + qs + ql, tipo = form.consegna.selectedIndex, nsp = tipo < 2 && pezzi ? Math.ceil(pezzi / 3) : 0;
-  const tot = qm * PM + qs * PS + ql * PL + nsp * (tipo === 0 ? SP : SPC);
-  const sped = tipo < 2, box = document.getElementById('dati-inpost'), lk = document.getElementById('dati-locker');
-  box.hidden = !sped; box.style.display = sped ? 'grid' : 'none';
-  lk.style.display = tipo === 0 ? 'grid' : 'none';
-  box.querySelectorAll('[data-inpost]').forEach(el => el.required = sped);
-  const totTxt = tot.toFixed(2).replace('.', ',') + ' €';
-  form.riepilogo.value = voci.join('\\n') + '\\nConsegna: ' + form.consegna.value + '\\nTotale: ' + totTxt;
-  document.getElementById('totale').textContent = pezzi ? totTxt + (nsp ? ' (con ' + (nsp > 1 ? nsp + ' spedizioni' : 'la spedizione') + ')' : '') : '–';
-  return pezzi;
-}
-form.addEventListener('input', calcola); form.addEventListener('change', calcola);
-form.addEventListener('submit', e => { const ok = calcola() > 0; document.getElementById('avviso-vuoto').style.display = ok ? 'none' : 'block'; if (!ok) e.preventDefault(); });
-calcola();
-}
-</script>""" % (NEG["prezzo"].replace(",", "."), NEG["prezzo_sacca"].replace(",", "."), NEG["prezzo_libro"].replace(",", "."), NEG["spedizione"].replace(",", "."), NEG["spedizione_casa"].replace(",", "."))
-    page('negozio.html', 'Shop – Zombetta e Geko', 'Le magliette, la sacca e il libro di Zombetta e Geko: ordina online, spedizione InPost o a casa.', pren_html, PREN_JS)
+    page('negozio.html', 'Il Club – Zombetta e Geko', 'Le magliette e la sacca del Club degli amici di Zombetta, fatte a mano, e il libro con tutte le avventure.', club_html)
 
 
 # ------------------------------------------------------------------ GIOCHI
