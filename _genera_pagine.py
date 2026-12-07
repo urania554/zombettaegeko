@@ -450,7 +450,7 @@ condizioni = f'''
 '''
 if NEGOZIO_ATTIVO: page('condizioni.html', 'Condizioni di vendita – Zombetta e Geko', 'Condizioni di vendita delle magliette di Zombetta e Geko.', condizioni)
 
-PRIV_ORD = ("""<p><b>Ordini:</b> nome, email, indirizzo e dettagli dell'ordine servono solo a gestire l'acquisto e la spedizione (base giuridica: esecuzione del contratto) e a rispettare gli obblighi fiscali (obbligo di legge). I pagamenti con carta sono gestiti da Stripe, che tratta i dati di pagamento come titolare autonomo.</p>""" if NEGOZIO_ATTIVO else '<p><b>Messaggi:</b> se ci scrivi via email, WhatsApp o Instagram, usiamo i dati che ci mandi (per esempio nome, email o cellulare) solo per risponderti (base giuridica: la tua richiesta). Li cancelliamo quando non servono più, o prima se ce lo chiedi.</p>\n<p><b>Tessera del Club:</b> la tessera viene creata direttamente nel tuo browser. Il nome e l\'età del bambino non vengono inviati né salvati da nessuna parte.</p>\n<p><b>Auguri di compleanno:</b> se un genitore si iscrive agli auguri, usiamo l\'email del genitore, il mese del compleanno e, se indicati, il nome e l\'età del bambino solo per mandare l\'email di auguri del Club, senza pubblicità (base giuridica: consenso del genitore; per i minori di 14 anni il consenso lo dà chi esercita la responsabilità genitoriale). Non chiediamo cognome, indirizzo, foto o scuola del bambino. I dati restano finché non ti cancelli: basta scrivere a ' + EMAIL + ' e li eliminiamo. Non li cediamo a nessuno.</p>')
+PRIV_ORD = ("""<p><b>Ordini:</b> nome, email, indirizzo e dettagli dell'ordine servono solo a gestire l'acquisto e la spedizione (base giuridica: esecuzione del contratto) e a rispettare gli obblighi fiscali (obbligo di legge). I pagamenti con carta sono gestiti da Stripe, che tratta i dati di pagamento come titolare autonomo.</p>""" if NEGOZIO_ATTIVO else '<p><b>Messaggi:</b> se ci scrivi via email, WhatsApp o Instagram, usiamo i dati che ci mandi (per esempio nome, email o cellulare) solo per risponderti (base giuridica: la tua richiesta). Li cancelliamo quando non servono più, o prima se ce lo chiedi.</p>\n<p><b>Tessera del Club:</b> la tessera viene creata direttamente nel tuo browser. Il nome del bambino non viene inviato né salvato da nessuna parte. Quando la tessera viene scaricata riceviamo soltanto un avviso anonimo con l\'età scelta (per esempio «6 anni»), che serve a sapere quante tessere vengono create.</p>\n<p><b>Auguri di compleanno:</b> se un genitore si iscrive agli auguri, usiamo l\'email del genitore, il mese del compleanno e, se indicati, il nome e l\'età del bambino solo per mandare l\'email di auguri del Club, senza pubblicità (base giuridica: consenso del genitore; per i minori di 14 anni il consenso lo dà chi esercita la responsabilità genitoriale). Non chiediamo cognome, indirizzo, foto o scuola del bambino. I dati restano finché non ti cancelli: basta scrivere a ' + EMAIL + ' e li eliminiamo. Non li cediamo a nessuno.</p>')
 PRIV_DEST = ('<h2>A chi vengono comunicati</h2>\n<p>Netlify (ricezione dei moduli e hosting), Stripe (pagamenti con carta), InPost (spedizione: nome, cellulare ed email per la consegna al Locker). I dati non vengono venduti né usati per pubblicità.</p>\n<h2>Quanto vengono conservati</h2>\n<p>Per il tempo necessario a gestire l\'ordine e, per i dati richiesti dalla legge fiscale, per 10 anni.</p>' if NEGOZIO_ATTIVO else '<h2>A chi vengono comunicati</h2>\n<p>Il sito è ospitato da Netlify, che tratta i dati tecnici di navigazione e riceve per nostro conto il modulo degli auguri del Club. I dati non vengono venduti né usati per pubblicità.</p>')
 privacy = f'''
 <section class="sez legale"><div class="wrap" style="max-width:820px">
@@ -510,7 +510,20 @@ if not NEGOZIO_ATTIVO:
     </div>
     <div style="text-align:center">
       <canvas id="tessera" width="1050" height="660" style="width:100%;max-width:520px;border-radius:22px;box-shadow:var(--ombra);border:var(--bordo);background:#fff"></canvas>
+      <form name="tessere" data-netlify="true" hidden><input name="eta"></form>
       <p style="margin-top:16px"><a class="btn verde" id="t-scarica" href="#" download="tessera-club-zombetta.png">⬇️ Scarica la tessera</a></p>
+    </div>
+  </div>
+</div></section>
+<section class="sez" id="colora" style="padding-top:10px"><div class="wrap">
+  <div class="griglia g2" style="align-items:center;gap:36px">
+    <img src="img/colora-natale.webp" alt="Pagina da colorare di Natale: Zombetta e Geko ballano sotto la neve vicino all'albero" loading="lazy" style="max-width:340px;width:100%;margin:0 auto;display:block;background:#fff;border:var(--bordo);border-radius:18px;box-shadow:var(--ombra);padding:10px">
+    <div>
+      <span class="etichetta">Gratis · Da stampare</span>
+      <h2 style="margin:10px 0">Una pagina da colorare per Natale</h2>
+      <p>Zombetta e Geko ballano sotto la neve: scarica il disegno, stampalo su un foglio A4 e colora! Va bene anche per la classe.</p>
+      <p><a class="btn verde" href="scarica/pagina-da-colorare-natale.pdf" download>⬇️ Scarica il disegno (PDF)</a></p>
+      <p style="font-size:.95rem">Ti è piaciuto? Questo disegno e altri 29 sono nel libro <b>Colora con Zombetta e Geko</b>, <a href="https://amzn.eu/d/08ZCewa3" rel="noopener">su Amazon</a>.</p>
     </div>
   </div>
 </div></section>
@@ -604,6 +617,12 @@ function disegna(){
 Promise.all([load('img/club.webp'), load('img/logo.webp'), document.fonts.load('700 40px Fredoka'), document.fonts.load('700 30px Nunito')]).then(r => { imgs = r; disegna(); });
 nome.addEventListener('input', disegna); eta.addEventListener('change', disegna);
 document.getElementById('t-crea').addEventListener('click', disegna);
+let avvisato = false;
+dl.addEventListener('click', () => {
+  if (avvisato) return; avvisato = true;
+  fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({ 'form-name': 'tessere', 'eta': eta.value + ' anni' }).toString() }).catch(() => {});
+});
 })();
 </script>"""
     page('negozio.html', 'Il Club – Zombetta e Geko', 'Entra gratis nel Club degli amici di Zombetta: crea la tessera del tuo bambino e scopri per primo le novità.', club_html, CLUB_JS)
