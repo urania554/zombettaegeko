@@ -233,7 +233,18 @@ libri = f'''
     <a class="btn" href="https://www.amazon.it/dp/B0HSN2BTC6" rel="noopener">Su Amazon →</a>
   </div>
 </div></section>
-<style>@media (max-width:700px){{.lilla .wrap{{grid-template-columns:1fr!important}}}}</style>
+<section class="sez"><div class="wrap colora" style="display:grid;grid-template-columns:1fr minmax(0,320px);gap:40px;align-items:center">
+  <div>
+    <span class="etichetta">Novità · Libro da colorare</span>
+    <h2>Colora con Zombetta e Geko</h2>
+    <p>30 disegni grandi da colorare, con linee spesse pensate per le mani dei più piccoli: la casetta storta, la scuola, Venezia, Parigi, Londra, Tokyo, il mare, Halloween, Carnevale, Natale e tanto altro.</p>
+    <p>Ogni disegno è stampato su un solo lato, così i pennarelli non macchiano la pagina dopo. Per bambini dai 3 agli 8 anni.</p>
+    <p><b>Ora disponibile su Amazon.</b></p>
+    <a class="btn rosa" href="https://amzn.eu/d/08ZCewa3" rel="noopener">Su Amazon →</a>
+  </div>
+  <img src="img/libro-colorare.webp" alt="Copertina del libro da colorare Colora con Zombetta e Geko" loading="lazy" style="border:var(--bordo);border-radius:18px;box-shadow:var(--ombra);transform:rotate(2deg)">
+</div></section>
+<style>@media (max-width:700px){{.lilla .wrap,.colora{{grid-template-columns:1fr!important}}}}</style>
 '''
 page('libri.html', 'I libri di Zombetta e Geko', 'I libri illustrati de Le avventure di Zombetta e Geko: Borgoquieto, Venezia, Tokyo e Roma. Su Amazon.', libri)
 
