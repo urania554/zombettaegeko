@@ -512,6 +512,7 @@ if not NEGOZIO_ATTIVO:
       <canvas id="tessera" width="1050" height="660" style="width:100%;max-width:520px;border-radius:22px;box-shadow:var(--ombra);border:var(--bordo);background:#fff"></canvas>
       <form name="tessere" data-netlify="true" hidden><input name="eta"></form>
       <p style="margin-top:16px"><a class="btn verde" id="t-scarica" href="#" download="tessera-club-zombetta.png">⬇️ Scarica la tessera</a></p>
+      <p style="font-size:.95rem">Vuoi che Zombetta e Geko facciano gli auguri al tuo bambino per il compleanno? <a href="#novita">Iscriviti qui sotto</a>.</p>
     </div>
   </div>
 </div></section>
