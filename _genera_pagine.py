@@ -105,6 +105,8 @@ EP = [
     (5, 'Il treno sbagliato', 'IeZ6eT7AnyQ', '2026-11-27T18:30', 'img/ep5.webp'),
     (6, 'La carrozza degli oggetti smarriti', 'qYlCKg7E54E', '2026-12-04T18:30', 'img/ep6.webp'),
     (7, "Venezia all'alba", 'tKEzNgtxRBY', '2026-12-11T18:30', 'img/ep7.webp'),
+    (8, 'Le dodici stelline', 'Bn0zsVFwdwY', '2026-12-18T18:30', 'img/ep8.webp'),
+    (9, 'La gondola senza gondoliere', '9u8WEh5R-QA', '2026-12-25T18:00', 'img/ep9.webp'),
 ]
 MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre']
 def data_it(d):
