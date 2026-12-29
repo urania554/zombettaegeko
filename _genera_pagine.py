@@ -124,6 +124,34 @@ def card_ep(n, t, vid, uscita, img):
   </div>
 </article>'''
 
+def card_ep_presto(n, uscita, titolo):
+    return f'''<article class="card ep">
+  <img src="img/viaggio.webp" alt="Zombetta e Geko in viaggio, nuova avventura in arrivo" loading="lazy" width="640" height="360" style="aspect-ratio:16/9;object-fit:cover;object-position:center 38%">
+  <div class="corpo">
+    <span class="etichetta presto">Episodio {n} · In arrivo</span>
+    <h3>{titolo}</h3>
+    <p>Esce <b>venerdì {data_it(uscita)} {uscita[:4]}</b> su YouTube. Iscriviti al canale per non perderla!</p>
+    <a class="btn piccolo rosa" href="{YT}?sub_confirmation=1" rel="noopener">🔔 Iscriviti al canale</a>
+  </div>
+</article>'''
+
+EP_IN_ARRIVO = [(10, '2027-01-01', 'La bottega delle maschere'), (11, '2027-01-08', 'Il campanile')]
+
+FASCIA_SOCIAL = f'''
+<section class="sez lilla">
+  <div class="wrap" style="text-align:center">
+    <div class="titolo-sez"><span class="occhiello">Ogni giorno una piccola avventura</span><h2>Segui le avventure ogni giorno</h2>
+      <p>Scene dei cartoni, storie della buonanotte e novità: seguici dove preferisci.</p></div>
+    <div class="bottoni" style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center">
+      <a class="btn rosa" href="{IG}" rel="noopener">Instagram</a>
+      <a class="btn" href="{TT}" rel="noopener">TikTok</a>
+      <a class="btn verde" href="{FB}" rel="noopener">Facebook</a>
+      <a class="btn bianco" href="{YT}" rel="noopener">▶ YouTube</a>
+    </div>
+  </div>
+</section>
+'''
+
 EP_JS = '''<script>
 // mostra "Guarda" solo per gli episodi già usciti, altrimenti la data di uscita
 const ora = new Date();
@@ -196,11 +224,12 @@ home = f'''
   <div class="wrap">
     <div class="griglia g3">
       <div class="card"><img src="img/canzone.webp" alt="" loading="lazy"><div class="corpo"><h3>🎵 La canzone</h3><p>Canta con Zombetta e Geko: il testo si colora mentre cantano.</p><a class="btn piccolo rosa" href="canzone.html">Ascolta</a></div></div>
-      <div class="card"><img src="img/ep4.webp" alt="" loading="lazy"><div class="corpo"><h3>▶ I cartoni</h3><p>Ogni venerdì un nuovo episodio sul canale YouTube.</p><a class="btn piccolo verde" href="video.html">Guarda</a></div></div>
+      <div class="card"><img src="img/ep4.webp" alt="" loading="lazy"><div class="corpo"><h3>▶ I cartoni</h3><p>Ogni venerdì un nuovo episodio sul canale YouTube.<br><b>Prossimo episodio: venerdì 1 gennaio 2027.</b></p><a class="btn piccolo verde" href="video.html">Guarda</a></div></div>
       <div class="card"><img src="img/valigia.webp" alt="" loading="lazy" style="aspect-ratio:16/9;object-fit:cover"><div class="corpo"><h3>🧩 Giochi</h3><p>Memory, puzzle e il quiz per veri esperti di Zombetta.</p><a class="btn piccolo" href="giochi.html">Gioca</a></div></div>
     </div>
   </div>
 </section>
+{FASCIA_SOCIAL}
 <section class="sez carta">
   <div class="wrap">
     <div class="avviso">
@@ -261,8 +290,10 @@ video = f'''
   <div class="titolo-sez"><span class="occhiello">Volume 1</span><h2>Un amico per partire</h2></div>
   <div class="griglia g3">
     {''.join(card_ep(*e) for e in EP)}
+    {''.join(card_ep_presto(*e) for e in EP_IN_ARRIVO)}
   </div>
 </div></section>
+{FASCIA_SOCIAL}
 '''
 page('video.html', 'I cartoni di Zombetta e Geko', 'Gli episodi animati de Le avventure di Zombetta e Geko su YouTube: un nuovo episodio ogni venerdì.', video, EP_JS)
 
